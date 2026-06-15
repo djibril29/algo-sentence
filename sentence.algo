@@ -1,0 +1,41 @@
+ALGORITHM analyze_sentence
+
+VAR
+   c: CHARACTER;
+    length : INTEGER;
+    words : INTEGER;
+   vowels: INTEGER;
+
+BEGIN
+   // Initialize the three counters
+   length := 0;
+   words  := 1;     // a sentence ending in '.' has one more word than spaces
+   vowels := 0;
+
+   // Read the first character
+   Read(c);
+
+   // Keep reading until we reach the point
+   WHILE (c <> '.') DO
+
+       length := length + 1;        // count every character
+
+       IF (c = ' ') THEN
+           words := words + 1;      // a space means a new word starts
+       END_IF
+
+       IF (c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u') THEN
+           vowels := vowels + 1;    // count the vowel
+       END_IF
+
+       Read(c);                     // read the next character
+   END_WHILE
+
+   // The point itself is not counted
+
+   // Display the results
+   Write("Length of sentence: ", length);
+   Write("Number of words: ", words);
+   Write("Number of vowels: ", vowels);
+
+END
